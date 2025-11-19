@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>7 Maravillas del Mundo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #1e90ff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .login-container, .cards-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .login-container input {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+        }
+        .login-container button {
+            padding: 10px 20px;
+            margin: 5px;
+        }
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 300px;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .card h3 {
+            margin: 10px 0;
+        }
+        .card p {
+            text-align: left;
+        }
+        .btn {
+            background: #1e90ff;
+            color: white;
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background: #0b68c0;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left:0;
+            top:0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .modal-content button {
+            margin-top: 15px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>7 Maravillas del Mundo</h1>
+</header>
+
+<div class="login-container" id="login-section">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="username" placeholder="Usuario"><br>
+    <input type="password" id="password" placeholder="Contraseña"><br>
+    <button onclick="login()">Iniciar Sesión</button>
+    <button onclick="showRegister()">Registrar Nuevo Usuario</button>
+</div>
+
+<div class="login-container" id="register-section" style="display:none;">
+    <h2>Registro de Usuario</h2>
+    <input type="text" id="new-username" placeholder="Nuevo Usuario"><br>
+    <input type="password" id="new-password" placeholder="Nueva Contraseña"><br>
+    <button onclick="register()">Registrar</button>
+    <button onclick="showLogin()">Volver</button>
+</div>
+
+<div class="cards-container" id="maravillas-section" style="display:none;">
+    <!-- Muralla China -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/2018_Jiankou-Great_Wall.jpg" alt="Muralla China">
+        <h3>Muralla China</h3>
+        <p>Construida hace más de 2000 años. Una de las obras más impresionantes de ingeniería.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Great%20Wall%20of%20China&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://www.expedia.com')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('muralla')">Más Información</button>
+    </div>
+
+    <!-- Chichén Itzá -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Chichen_Itza_3.jpg" alt="Chichén Itzá">
+        <h3>Chichén Itzá - México</h3>
+        <p>Capital del imperio Maya, una maravilla arqueológica.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Chichen%20Itza&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://www.pricetravel.com.mx')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('chichen')">Más Información</button>
+    </div>
+
+    <!-- Coliseo Romano -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Colosseo_2020.jpg" alt="Coliseo Romano">
+        <h3>Coliseo Romano - Italia</h3>
+        <p>Emblema máximo del Imperio Romano.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Colosseum%20Rome&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://www.despegar.com')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('coliseo')">Más Información</button>
+    </div>
+
+    <!-- Machu Picchu -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Machu_Picchu%2C_Peru_%28Unsplash%29.jpg" alt="Machu Picchu">
+        <h3>Machu Picchu - Perú</h3>
+        <p>La ciudad perdida de los Incas, una joya en los Andes.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Machu%20Picchu&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://www.peru.travel')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('machu')">Más Información</button>
+    </div>
+
+    <!-- Cristo Redentor -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Cristo_Redentor_-_Rio_de_Janeiro%2C_Brasil_%28January_2019%29.jpg" alt="Cristo Redentor">
+        <h3>Cristo Redentor - Brasil</h3>
+        <p>Icono de Río de Janeiro y una de las estatuas más famosas del mundo.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Christ%20the%20Redeemer&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://www.civitatis.com/brasil/rio-de-janeiro')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('cristo')">Más Información</button>
+    </div>
+
+    <!-- Petra -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Al_Khazneh_Petra_edit.jpg" alt="Petra">
+        <h3>Petra - Jordania</h3>
+        <p>Emblemática ciudad tallada en piedra.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Petra%20Jordan&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://www.jordantravels.com')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('petra')">Más Información</button>
+    </div>
+
+    <!-- Taj Mahal -->
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Taj_Mahal%2C_Agra%2C_India.jpg" alt="Taj Mahal">
+        <h3>Taj Mahal - India</h3>
+        <p>Monumento al amor eterno, una de las obras más bellas del planeta.</p>
+        <iframe width="100%" height="200" src="https://maps.google.com/maps?q=Taj%20Mahal&output=embed"></iframe>
+        <button class="btn" onclick="validarAcceso('https://in.viajes.com')">Comprar Viaje</button>
+        <button class="btn" onclick="abrirInfo('taj')">Más Información</button>
+    </div>
+</div>
+
+<!-- MODALES DE INFORMACIÓN -->
+<div id="info-muralla" class="modal">
+    <div class="modal-content">
+        <h2>Muralla China</h2>
+        <p>• Longitud total: más de 21,000 km.<br>
+        • Construida entre el siglo VII a.C. y XVI.<br>
+        • Función defensiva contra invasores del norte.<br>
+        • Visible desde el espacio bajo condiciones especiales.</p>
+        <button class="btn" onclick="cerrarInfo('muralla')">Cerrar</button>
+    </div>
+</div>
+
+<div id="info-chichen" class="modal">
+    <div class="modal-content">
+        <h2>Chichén Itzá</h2>
+        <p>• Construida por la civilización Maya entre 600 y 1200 d.C.<br>
+        • Castillo de Kukulkán tiene 365 escalones.<br>
+        • Durante los equinoccios aparece la “serpiente de luz”.<br>
+        • Es una de las zonas arqueológicas más visitadas del mundo.</p>
+        <button class="btn" onclick="cerrarInfo('chichen')">Cerrar</button>
+    </div>
+</div>
+
+<div id="info-coliseo" class="modal">
+    <div class="modal-content">
+        <h2>Coliseo Romano</h2>
+        <p>• Construido entre los años 70-80 d.C.<br>
+        • Capacidad: 50,000-80,000 espectadores.<br>
+        • Lugar de gladiadores, recreaciones navales y espectáculos.<br>
+        • Es el anfiteatro más grande jamás construido.</p>
+        <button class="btn" onclick="cerrarInfo('coliseo')">Cerrar</button>
+    </div>
+</div>
+
+<div id="info-machu" class="modal">
+    <div class="modal-content">
+        <h2>Machu Picchu</h2>
+        <p>• Construido en el siglo XV por Pachacútec.<br>
+        • Altura: 2,430 m sobre el nivel del mar.<br>
+        • Redescubierto en 1911.<br>
+        • Su arquitectura combina precisión y astronomía.</p>
+        <button class="btn" onclick="cerrarInfo('machu')">Cerrar</button>
+    </div>
+</div>
+
+<div id="info-cristo" class="modal">
+    <div class="modal-content">
+        <h2>Cristo Redentor</h2>
+        <p>• Inaugurado en 1931 sobre el Monte Corcovado.<br>
+        • Altura total: 38 m.<br>
+        • Una de las estatuas art déco más grandes del mundo.<br>
+        • Símbolo de paz y hospitalidad brasileña.</p>
+        <button class="btn" onclick="cerrarInfo('cristo')">Cerrar</button>
+    </div>
+</div>
+
+<div id="info-petra" class="modal">
+    <div class="modal-content">
+        <h2>Petra</h2>
+        <p>• Construida alrededor del año 300 a.C. por los nabateos.<br>
+        • Arquitectura tallada en roca rosada.<br>
+        • Conocida como “la ciudad perdida”.<br>
+        • Fue una capital comercial del Medio Oriente.</p>
+        <button class="btn" onclick="cerrarInfo('petra')">Cerrar</button>
+    </div>
+</div>
+
+<div id="info-taj" class="modal">
+    <div class="modal-content">
+        <h2>Taj Mahal</h2>
+        <p>• Construido entre 1632 y 1653 por el emperador Shah Jahan.<br>
+        • Mausoleo dedicado a su esposa Mumtaz Mahal.<br>
+        • Mármol blanco y piedras preciosas.<br>
+        • Símbolo del amor eterno.</p>
+        <button class="btn" onclick="cerrarInfo('taj')">Cerrar</button>
+    </div>
+</div>
+
+<script>
+    // Usuarios guardados en el código
+    let usuarios = [{usuario: "admin", contraseña:"1234"}];
+
+    function showRegister(){
+        document.getElementById('login-section').style.display='none';
+        document.getElementById('register-section').style.display='block';
+    }
+    function showLogin(){
+        document.getElementById('login-section').style.display='block';
+        document.getElementById('register-section').style.display='none';
+    }
+    function register(){
+        let usuario = document.getElementById('new-username').value;
+        let contraseña = document.getElementById('new-password').value;
+        if(usuario && contraseña){
+            usuarios.push({usuario: usuario, contraseña: contraseña});
+            alert("Usuario registrado correctamente");
+            showLogin();
+        } else {
+            alert("Complete todos los campos");
+        }
+    }
+    function login(){
+        let usuario = document.getElementById('username').value;
+        let contraseña = document.getElementById('password').value;
+        let encontrado = usuarios.find(u => u.usuario===usuario && u.contraseña===contraseña);
+        if(encontrado){
+            alert("Inicio de sesión correcto");
+            document.getElementById('login-section').style.display='none';
+            document.getElementById('maravillas-section').style.display='flex';
+        } else {
+            alert("Usuario o contraseña incorrectos");
+        }
+    }
+
+    function validarAcceso(url){
+        let usuario = document.getElementById('username').value;
+        let contraseña = document.getElementById('password').value;
+        let encontrado = usuarios.find(u => u.usuario===usuario && u.contraseña===contraseña);
+        if(encontrado){
+            window.open(url, '_blank');
+        } else {
+            alert("Debe iniciar sesión para comprar viajes");
+        }
+    }
+
+    // Funciones de modales
+    function abrirInfo(lugar){
+        document.getElementById("info-" + lugar).style.display = "flex";
+    }
+    function cerrarInfo(lugar){
+        document.getElementById("info-" + lugar).style.display = "none";
+    }
+</script>
+
+</body>
+</html>
